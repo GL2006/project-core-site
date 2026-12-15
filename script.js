@@ -16,6 +16,10 @@
     en: {
       'meta.title': 'Project CORE — Sci-fi Action Adventure by Gernot Lepschy',
       'meta.description': 'Project CORE is an independently developed sci-fi action adventure set in 2053. Pilot futuristic aircraft, fight the mysterious Enemys and uncover the truth behind C.O.R.E. Released March 10, 2023 for Windows PC, available on the Microsoft Store and itch.io.',
+      'meta.ogTitle': 'Project CORE — Sci-fi Action Adventure',
+      'meta.ogDescription': 'You are humanity\'s last hope. Pilot futuristic aircraft, fight the mysterious Enemys and uncover the truth behind C.O.R.E. Released March 10, 2023 for Windows PC.',
+      'meta.locale': 'en_US',
+      'meta.altLocale': 'de_DE',
 
       'a11y.skip': 'Skip to content',
 
@@ -26,6 +30,12 @@
       'nav.get': 'Get the game',
       'nav.posters': 'Posters',
       'nav.about': 'About',
+      'nav.aria': 'Main navigation',
+
+      'a11y.language': 'Language',
+      'a11y.menu': 'Menu',
+      'a11y.facts': 'Game facts',
+      'a11y.backToTop': 'Back to top',
 
       'hero.kicker': 'Sci-fi Action Adventure · Windows PC',
       'hero.tagline': 'You are humanity\u2019s last hope. Pilot a futuristic aircraft, face the mysterious \u201cEnemys\u201d and uncover the truth behind the incident that almost destroyed the world.',
@@ -128,6 +138,11 @@
       'contact.lead': 'Questions about Project CORE, feedback or press inquiries? Reach out any time.',
       'contact.portfolio': 'Portfolio',
 
+      'lightbox.label': 'Image viewer',
+      'lightbox.close': 'Close',
+      'lightbox.prev': 'Previous image',
+      'lightbox.next': 'Next image',
+
       'footer.copy': '\u00a9 {year} Gernot Lepschy · G.L. Studios. All rights reserved.',
       'footer.note': 'Made with Unity & Blender. Screenshots and artwork \u00a9 Gernot Lepschy.',
       'footer.demo': 'Free demo'
@@ -136,6 +151,10 @@
     de: {
       'meta.title': 'Project CORE — Sci-fi-Action-Abenteuer von Gernot Lepschy',
       'meta.description': 'Project CORE ist ein unabhängig entwickeltes Sci-fi-Action-Abenteuer aus dem Jahr 2053. Steuere futuristische Flugzeuge, stelle dich den mysteriösen Enemys und lüfte das Geheimnis hinter C.O.R.E. Erschienen am 10. März 2023 für Windows-PC, erhältlich im Microsoft Store und auf itch.io.',
+      'meta.ogTitle': 'Project CORE — Sci-fi-Action-Abenteuer',
+      'meta.ogDescription': 'Du bist die letzte Hoffnung der Menschheit. Steuere futuristische Flugzeuge, stelle dich den mysteriösen Enemys und lüfte das Geheimnis hinter C.O.R.E. Erschienen am 10. März 2023 für Windows-PC.',
+      'meta.locale': 'de_DE',
+      'meta.altLocale': 'en_US',
 
       'a11y.skip': 'Zum Inhalt springen',
 
@@ -146,6 +165,12 @@
       'nav.get': 'Kaufen',
       'nav.posters': 'Poster',
       'nav.about': 'Über',
+      'nav.aria': 'Hauptnavigation',
+
+      'a11y.language': 'Sprache',
+      'a11y.menu': 'Menü',
+      'a11y.facts': 'Spieldaten',
+      'a11y.backToTop': 'Nach oben',
 
       'hero.kicker': 'Sci-fi-Action-Abenteuer · Windows-PC',
       'hero.tagline': 'Du bist die letzte Hoffnung der Menschheit. Steuere futuristische Flugzeuge, stelle dich den mysteriösen \u201eEnemys\u201c und lüfte das Geheimnis hinter dem Vorfall, der die Welt beinahe zerstört hätte.',
@@ -248,6 +273,11 @@
       'contact.lead': 'Fragen zu Project CORE, Feedback oder Presseanfragen? Schreib einfach.',
       'contact.portfolio': 'Portfolio',
 
+      'lightbox.label': 'Bildansicht',
+      'lightbox.close': 'Schließen',
+      'lightbox.prev': 'Vorheriges Bild',
+      'lightbox.next': 'Nächstes Bild',
+
       'footer.copy': '\u00a9 {year} Gernot Lepschy · G.L. Studios. Alle Rechte vorbehalten.',
       'footer.note': 'Entwickelt mit Unity & Blender. Screenshots und Artwork \u00a9 Gernot Lepschy.',
       'footer.demo': 'Gratis-Demo'
@@ -256,6 +286,11 @@
 
   var DEFAULT_LANG = 'en';
   var STORAGE_KEY = 'projectcore.lang';
+  var currentLang = DEFAULT_LANG;
+
+  function hasLang(lang) {
+    return typeof lang === 'string' && Object.prototype.hasOwnProperty.call(I18N, lang);
+  }
 
   function getStoredLang() {
     try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
@@ -267,19 +302,35 @@
 
   function detectLang() {
     var stored = getStoredLang();
-    if (stored && I18N[stored]) return stored;
-    var nav = (navigator.language || '').toLowerCase();
-    return nav.indexOf('de') === 0 ? 'de' : DEFAULT_LANG;
+    if (hasLang(stored)) return stored;
+    // Walk the browser's preference list and use the first supported language.
+    var prefs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (var i = 0; i < prefs.length; i++) {
+      var tag = String(prefs[i] || '').toLowerCase();
+      if (tag.indexOf('de') === 0) return 'de';
+      if (tag.indexOf('en') === 0) return 'en';
+    }
+    return DEFAULT_LANG;
   }
 
   function translate(dict, key) {
-    var value = dict[key] != null ? dict[key] : I18N.en[key];
+    var value = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : I18N.en[key];
     if (value == null) return null;
-    return String(value).replace('{year}', String(new Date().getFullYear()));
+    return String(value).replace(/\{year\}/g, String(new Date().getFullYear()));
   }
 
-  function applyLanguage(lang) {
-    var dict = I18N[lang] || I18N.en;
+  function facadeTitle(facade, dict) {
+    var titleKey = facade.getAttribute('data-title-i18n');
+    var title = titleKey ? translate(dict, titleKey) : null;
+    return title || facade.getAttribute('data-title') || '';
+  }
+
+  function applyLanguage(lang, persist) {
+    if (!hasLang(lang)) lang = DEFAULT_LANG;
+    var dict = I18N[lang];
+    currentLang = lang;
     document.documentElement.lang = lang;
 
     var title = translate(dict, 'meta.title');
@@ -290,6 +341,20 @@
       var desc = translate(dict, 'meta.description');
       if (desc) metaDesc.setAttribute('content', desc);
     }
+
+    // Keep the social-share metadata in step with the visible language.
+    [
+      ['meta[property="og:title"]', 'meta.ogTitle'],
+      ['meta[name="twitter:title"]', 'meta.ogTitle'],
+      ['meta[property="og:description"]', 'meta.ogDescription'],
+      ['meta[name="twitter:description"]', 'meta.ogDescription'],
+      ['meta[property="og:locale"]', 'meta.locale'],
+      ['meta[property="og:locale:alternate"]', 'meta.altLocale']
+    ].forEach(function (pair) {
+      var value = translate(dict, pair[1]);
+      var meta = document.querySelector(pair[0]);
+      if (meta && value != null) meta.setAttribute('content', value);
+    });
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var text = translate(dict, el.getAttribute('data-i18n'));
@@ -312,26 +377,17 @@
       });
     });
 
-    // Play-button labels for the video facades
+    // Play-button labels and loaded player titles for the video facades.
     var playPrefix = translate(dict, 'trailers.playPrefix') || 'Play';
     document.querySelectorAll('.video-facade').forEach(function (facade) {
-      var titleAttr = facade.getAttribute('data-title') || '';
-      facade.setAttribute('aria-label', playPrefix + ': ' + titleAttr);
+      var title = facadeTitle(facade, dict);
+      if (facade.getAttribute('data-loaded') === '1') {
+        var iframe = facade.querySelector('iframe');
+        if (iframe) iframe.setAttribute('title', title || 'YouTube video');
+      } else {
+        facade.setAttribute('aria-label', playPrefix + ': ' + title);
+      }
     });
-
-    // Also translate the lightbox close/prev/next buttons
-    var lb = document.getElementById('lightbox');
-    if (lb) {
-      var labels = {
-        'lightbox-close': { en: 'Close', de: 'Schließen' },
-        'lightbox-prev': { en: 'Previous image', de: 'Vorheriges Bild' },
-        'lightbox-next': { en: 'Next image', de: 'Nächstes Bild' }
-      };
-      Object.keys(labels).forEach(function (cls) {
-        var btn = lb.querySelector('.' + cls);
-        if (btn) btn.setAttribute('aria-label', labels[cls][lang] || labels[cls].en);
-      });
-    }
 
     document.querySelectorAll('[data-lang]').forEach(function (btn) {
       var active = btn.getAttribute('data-lang') === lang;
@@ -339,7 +395,8 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    storeLang(lang);
+    // Only an explicit choice is persisted; auto-detection must not pin the language.
+    if (persist) storeLang(lang);
   }
 
   /* ------------------------------------------------------------------ */
@@ -348,6 +405,20 @@
   var header = document.getElementById('site-header');
   var navToggle = document.getElementById('nav-toggle');
   var backToTop = document.getElementById('back-to-top');
+  var pageMain = document.getElementById('main');
+  var pageFooter = document.querySelector('.site-footer');
+  function setInert(regions, inert) {
+    regions.forEach(function (el) {
+      if (inert) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
+  var navBackground = [pageMain, pageFooter, backToTop].filter(Boolean);
+  var lightboxBackground = [header, pageMain, pageFooter, backToTop].filter(Boolean);
+  var navAnchorLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  function focusNavLink() {
+    if (navAnchorLinks.length) navAnchorLinks[0].focus();
+  }
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
@@ -361,23 +432,56 @@
     navToggle.addEventListener('click', function () {
       var open = document.body.classList.toggle('nav-open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // The overlay covers the page: take the background out of the tab order
+      // and put focus on the first menu link so Tab does not walk behind it.
+      setInert(navBackground, open);
+      if (open) focusNavLink();
     });
   }
 
-  function closeNav() {
-    if (document.body.classList.contains('nav-open')) {
-      document.body.classList.remove('nav-open');
-      if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  function closeNav(restoreFocus) {
+    if (!document.body.classList.contains('nav-open')) return;
+    document.body.classList.remove('nav-open');
+    setInert(navBackground, false);
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) navToggle.focus();
     }
   }
 
-  document.querySelectorAll('.site-nav a').forEach(function (link) {
-    link.addEventListener('click', closeNav);
+  // Leaving the mobile layout while the menu is open would otherwise keep
+  // body overflow locked and the page unscrollable.
+  var desktopQuery = window.matchMedia('(min-width: 941px)');
+  function onLayoutChange(event) {
+    if (event.matches) closeNav(false);
+  }
+  if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onLayoutChange);
+  else if (desktopQuery.addListener) desktopQuery.addListener(onLayoutChange);
+
+  navAnchorLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var targetId = (link.getAttribute('href') || '').slice(1);
+      var target = targetId ? document.getElementById(targetId) : null;
+      closeNav(false);
+      // Do not leave focus on the now-hidden menu link; move it to the section.
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
   });
+
+  var brandLink = document.querySelector('.site-header .brand');
+  if (brandLink) {
+    brandLink.addEventListener('click', function () { closeNav(false); });
+  }
+
+  var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   if (backToTop) {
     backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var smooth = !(reducedMotionQuery && reducedMotionQuery.matches);
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
     });
   }
 
@@ -397,13 +501,24 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
 
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+    function setActiveNav(id) {
+      navLinks.forEach(function (a) {
+        var active = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    function hasNavLink(id) {
+      return navLinks.some(function (a) { return a.getAttribute('href') === '#' + id; });
+    }
     var navObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var id = entry.target.getAttribute('id');
-        navLinks.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-        });
+        // Sections without a nav entry (hero resets, contact keeps the last one).
+        if (id === 'hero') setActiveNav('');
+        else if (hasNavLink(id)) setActiveNav(id);
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
     document.querySelectorAll('main section[id]').forEach(function (section) {
@@ -421,20 +536,24 @@
       if (facade.getAttribute('data-loaded') === '1') return;
       var id = facade.getAttribute('data-video');
       if (!id) return;
+      var dict = I18N[currentLang] || I18N.en;
+      var title = facadeTitle(facade, dict) || 'YouTube video';
       facade.setAttribute('data-loaded', '1');
       facade.classList.add('playing');
       facade.removeAttribute('role');
       facade.removeAttribute('tabindex');
+      facade.removeAttribute('aria-label');
 
       var iframe = document.createElement('iframe');
       iframe.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0');
-      iframe.setAttribute('title', facade.getAttribute('data-title') || 'YouTube video');
+      iframe.setAttribute('title', title);
       iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       iframe.setAttribute('allowfullscreen', '');
       iframe.setAttribute('loading', 'lazy');
 
       facade.textContent = '';
       facade.appendChild(iframe);
+      iframe.focus();
     }
 
     facade.addEventListener('click', play);
@@ -477,29 +596,55 @@
       lbImg.setAttribute('src', img.currentSrc || img.src);
       lbImg.setAttribute('alt', img.alt || '');
       lbCaption.textContent = img.alt || '';
+      var wasHidden = lightbox.hidden;
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (wasHidden) {
+        setInert(lightboxBackground, true);
+        if (lbClose) lbClose.focus();
+      }
     }
 
     function close() {
+      if (lightbox.hidden) return;
       lightbox.hidden = true;
       document.body.style.overflow = '';
-      if (lastFocused) lastFocused.focus();
+      setInert(lightboxBackground, false);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    // Keep keyboard focus inside the open dialog.
+    function trapFocus(event) {
+      var focusable = Array.prototype.slice.call(lightbox.querySelectorAll('button:not([disabled])'));
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
     collectItems();
 
     document.addEventListener('click', function (event) {
+      // Modified clicks keep the native link behaviour (open the full image in
+      // a new tab/window); without JS these links work the same way.
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var item = event.target.closest ? event.target.closest('.lightbox-item') : null;
       if (!item) return;
-      lastFocused = document.activeElement;
+      event.preventDefault();
+      lastFocused = item;
       collectItems();
       show(items.indexOf(item));
     });
 
-    lbClose.addEventListener('click', close);
-    lbPrev.addEventListener('click', function () { show(currentIndex - 1); });
-    lbNext.addEventListener('click', function () { show(currentIndex + 1); });
+    if (lbClose) lbClose.addEventListener('click', close);
+    if (lbPrev) lbPrev.addEventListener('click', function () { show(currentIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { show(currentIndex + 1); });
 
     lightbox.addEventListener('click', function (event) {
       if (event.target === lightbox) close();
@@ -507,9 +652,18 @@
 
     document.addEventListener('keydown', function (event) {
       if (lightbox.hidden) return;
-      if (event.key === 'Escape') close();
-      else if (event.key === 'ArrowLeft') show(currentIndex - 1);
-      else if (event.key === 'ArrowRight') show(currentIndex + 1);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(currentIndex + 1);
+      } else if (event.key === 'Tab') {
+        trapFocus(event);
+      }
     });
   }
 
@@ -518,13 +672,13 @@
   /* ------------------------------------------------------------------ */
   document.querySelectorAll('[data-lang]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyLanguage(btn.getAttribute('data-lang'));
+      applyLanguage(btn.getAttribute('data-lang'), true);
     });
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeNav();
+    if (event.key === 'Escape') closeNav(true);
   });
 
-  applyLanguage(detectLang());
+  applyLanguage(detectLang(), false);
 })();

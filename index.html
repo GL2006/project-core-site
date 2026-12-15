@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add('js');</script>
   <title>Project CORE — Sci-fi Action Adventure by Gernot Lepschy</title>
   <meta name="description" content="Project CORE is an independently developed sci-fi action adventure set in 2053. Pilot futuristic aircraft, fight the mysterious Enemys and uncover the truth behind C.O.R.E. Released March 10, 2023 for Windows PC, available on the Microsoft Store and itch.io.">
   <meta name="author" content="Gernot Lepschy">
@@ -18,14 +20,20 @@
   <meta property="og:image" content="https://gl2006.github.io/project-core-site/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Project CORE key art">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Project CORE — Sci-fi Action Adventure">
   <meta name="twitter:description" content="You are humanity's last hope. Pilot futuristic aircraft, fight the mysterious Enemys and uncover the truth behind C.O.R.E. Released March 10, 2023 for Windows PC.">
   <meta name="twitter:image" content="https://gl2006.github.io/project-core-site/assets/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Project CORE key art">
 
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/img/hero-banner.jpg" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-var.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -43,6 +51,13 @@
     "gamePlatform": "Windows PC",
     "operatingSystem": "Windows",
     "datePublished": "2023-03-10",
+    "inLanguage": ["en", "de"],
+    "screenshot": [
+      "https://gl2006.github.io/project-core-site/assets/img/screenshots/01.jpg",
+      "https://gl2006.github.io/project-core-site/assets/img/screenshots/05.jpg",
+      "https://gl2006.github.io/project-core-site/assets/img/screenshots/06.jpg",
+      "https://gl2006.github.io/project-core-site/assets/img/screenshots/07.jpg"
+    ],
     "sameAs": [
       "https://www.microsoft.com/store/apps/9NKZWT6JXHT6",
       "https://gl2006.itch.io/project-core",
@@ -63,7 +78,7 @@
         <span class="brand-text">PROJECT&nbsp;CORE</span>
       </a>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.aria">
         <a href="#trailers" data-i18n="nav.trailers">Trailers</a>
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#story" data-i18n="nav.story">Story</a>
@@ -74,19 +89,19 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.language">
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="de">DE</button>
         </div>
         <a class="btn btn-input btn-sm header-cta" href="https://www.microsoft.com/store/apps/9NKZWT6JXHT6" target="_blank" rel="noopener" data-i18n="hero.ctaStore">Microsoft Store</a>
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
@@ -94,7 +109,7 @@
       <div class="container hero-content">
         <p class="kicker" data-i18n="hero.kicker">Sci-fi Action Adventure · Windows PC</p>
         <h1 class="hero-title">PROJECT <span>CORE</span></h1>
-        <p class="hero-tagline" data-i18n="hero.tagline">You are humanity's last hope. Pilot a futuristic aircraft, face the mysterious “Enemys” and uncover the truth behind the incident that almost destroyed the world.</p>
+        <p class="hero-tagline" data-i18n="hero.tagline">You are humanity’s last hope. Pilot a futuristic aircraft, face the mysterious “Enemys” and uncover the truth behind the incident that almost destroyed the world.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#trailers">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>
@@ -111,10 +126,10 @@
         </div>
         <p class="hero-demo">
           <a href="https://play.unity.com/mg/other/project-core-demo-version" target="_blank" rel="noopener">
-            <span data-i18n="hero.demoLink">Play the free browser demo on Unity Play</span> <span aria-hidden="true">↗</span>
+            <span data-i18n="hero.demoLink">Play the free browser demo on Unity Play</span><span aria-hidden="true">&nbsp;↗</span>
           </a>
         </p>
-        <ul class="hero-chips" aria-label="Game facts">
+        <ul class="hero-chips" aria-label="Game facts" data-i18n-attr="aria-label:a11y.facts">
           <li data-i18n="hero.chip2">Windows PC</li>
           <li data-i18n="hero.chipRelease">Released March 10, 2023</li>
           <li data-i18n="hero.chip4">Action · Adventure · RPG</li>
@@ -133,7 +148,7 @@
         </header>
 
         <div class="video-featured reveal">
-          <div class="video-facade" data-video="F9QMnn2pVi8" data-title="Project CORE: Version 2.0 Trailer" role="button" tabindex="0" aria-label="Play: Project CORE — Version 2.0 Trailer">
+          <div class="video-facade" data-video="F9QMnn2pVi8" data-title="Project CORE: Version 2.0 Trailer" data-title-i18n="trailers.v1alt" role="button" tabindex="0" aria-label="Play: Project CORE: Version 2.0 Trailer">
             <img src="assets/img/trailer-version2.jpg" alt="Project CORE: Version 2.0 Trailer" data-i18n-attr="alt:trailers.v1alt" loading="lazy" width="1280" height="720">
             <span class="play-btn" aria-hidden="true"><span></span></span>
             <span class="video-label"><strong data-i18n="trailers.v1title">Version 2.0 Trailer</strong><em data-i18n="trailers.v1desc">The official trailer of the Version 2.0 update.</em></span>
@@ -141,15 +156,15 @@
         </div>
 
         <div class="video-grid">
-          <div class="video-facade reveal" data-video="_anaxm1OTME" data-title="Project CORE: Type X — Expansion Trailer" role="button" tabindex="0" aria-label="Play: Project CORE Type X — Expansion Trailer">
+          <div class="video-facade reveal" data-video="_anaxm1OTME" data-title="Project CORE: Type X — Expansion Trailer" data-title-i18n="trailers.v2alt" role="button" tabindex="0" aria-label="Play: Project CORE: Type X — Expansion Trailer">
             <img src="assets/img/trailer-typex.jpg" alt="Project CORE: Type X Trailer" data-i18n-attr="alt:trailers.v2alt" loading="lazy" width="1280" height="720">
             <span class="play-btn" aria-hidden="true"><span></span></span>
-            <span class="video-label"><strong data-i18n="trailers.v2title">Type X — Expansion Trailer</strong><em data-i18n="trailers.v2desc">A look at the Type X expansion, included with the itch.io edition.</em></span>
+            <span class="video-label"><strong data-i18n="trailers.v2title">Type X: Expansion Trailer</strong><em data-i18n="trailers.v2desc">A look at the Type X expansion, included with the itch.io edition.</em></span>
           </div>
-          <div class="video-facade reveal" data-video="mYx0dUwB5AY" data-title="Project CORE: Another Mission — Short Film" role="button" tabindex="0" aria-label="Play: Project CORE — Another Mission Short Film">
+          <div class="video-facade reveal" data-video="mYx0dUwB5AY" data-title="Project CORE: Another Mission — Short Film" data-title-i18n="trailers.v3alt" role="button" tabindex="0" aria-label="Play: Project CORE: Another Mission — Short Film">
             <img src="assets/img/trailer-shortfilm.jpg" alt="Project CORE: Another Mission — Short Film" data-i18n-attr="alt:trailers.v3alt" loading="lazy" width="1280" height="720">
             <span class="play-btn" aria-hidden="true"><span></span></span>
-            <span class="video-label"><strong data-i18n="trailers.v3title">Another Mission — Short Film</strong><em data-i18n="trailers.v3desc">A cinematic short film set in the world of Project CORE.</em></span>
+            <span class="video-label"><strong data-i18n="trailers.v3title">Another Mission: Short Film</strong><em data-i18n="trailers.v3desc">A cinematic short film set in the world of Project CORE.</em></span>
           </div>
         </div>
         <p class="video-note" data-i18n="trailers.note">Videos are streamed from YouTube. Clicking a preview loads the player.</p>
@@ -162,7 +177,7 @@
         <header class="section-head reveal">
           <p class="kicker" data-i18n="features.kicker">Gameplay</p>
           <h2 data-i18n="features.title">Features</h2>
-          <p class="lead" data-i18n="features.lead">An independently developed passion project — built by one developer, designed to feel like a full sci-fi adventure.</p>
+          <p class="lead" data-i18n="features.lead">An independently developed passion project, built by one developer and designed to feel like a full sci-fi adventure.</p>
         </header>
 
         <div class="feature-grid">
@@ -206,7 +221,7 @@
               <svg viewBox="0 0 24 24"><path d="M12 3 3.5 7v6c0 4.5 3.5 7 8.5 8.5 5-1.5 8.5-4 8.5-8.5V7L12 3zM9 12l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
             </span>
             <h3 data-i18n="features.f6title">Complete edition content</h3>
-            <p data-i18n="features.f6desc">The itch.io edition bundles the Type X expansion — extra story and levels at no additional cost.</p>
+            <p data-i18n="features.f6desc">The itch.io edition bundles the Type X expansion, with extra story and levels at no additional cost.</p>
           </article>
         </div>
       </div>
@@ -218,10 +233,10 @@
         <div class="story-text reveal">
           <header class="section-head">
             <p class="kicker" data-i18n="story.kicker">The year is 2053</p>
-            <h2 data-i18n="story.title">Humanity's last hope</h2>
+            <h2 data-i18n="story.title">Humanity’s last hope</h2>
           </header>
-          <p data-i18n="story.p1">Twenty years ago, an incident brought humanity to the brink of destruction. Today, the truth is still buried — and the mysterious Enemys are back.</p>
-          <p data-i18n="story.p2">As a pilot for the shady organization C.O.R.E., you are the world's last line of defense. Fly against impossible odds, uncover what really happened two decades ago, and do everything you can to prevent another catastrophe.</p>
+          <p data-i18n="story.p1">Twenty years ago, an incident brought humanity to the brink of destruction. Today, the truth is still buried, and the mysterious Enemys are back.</p>
+          <p data-i18n="story.p2">As a pilot for the shady organization C.O.R.E., you are the world’s last line of defense. Fly against impossible odds, uncover what really happened two decades ago, and do everything you can to prevent another catastrophe.</p>
           <p data-i18n="story.p3">No place and no time is safe: from neon Mega-Cities to the open ocean, abandoned military bases and beyond the atmosphere.</p>
 
           <div class="mission-panel">
@@ -236,14 +251,14 @@
 
         <figure class="story-art reveal">
           <img src="assets/img/posters/02.jpg" alt="Project CORE — the crew in a red-lit hangar" data-i18n-attr="alt:story.alt" loading="lazy" width="1400" height="1975">
-          <figcaption class="story-stat">
+          <div class="story-stat">
             <span class="stat-num">2053</span>
             <span class="stat-label" data-i18n="story.status1">Year</span>
-          </figcaption>
-          <figcaption class="story-stat">
+          </div>
+          <div class="story-stat">
             <span class="stat-num">C.O.R.E.</span>
             <span class="stat-label" data-i18n="story.status2">Organization</span>
-          </figcaption>
+          </div>
         </figure>
       </div>
     </section>
@@ -258,27 +273,27 @@
         </header>
 
         <div class="gallery-grid">
-          <button class="gallery-item lightbox-item reveal wide" type="button" data-caption-key="gallery.alt1">
+          <a class="gallery-item lightbox-item reveal wide" href="assets/img/screenshots/01.jpg">
             <img src="assets/img/screenshots/01.jpg" alt="Dialogue scene with a crew member at a vending machine" data-i18n-attr="alt:gallery.alt1" loading="lazy" width="1920" height="1080">
-          </button>
-          <button class="gallery-item lightbox-item reveal" type="button" data-caption-key="gallery.alt2">
+          </a>
+          <a class="gallery-item lightbox-item reveal" href="assets/img/screenshots/02.jpg">
             <img src="assets/img/screenshots/02.jpg" alt="Conversation in a dark interior at night" data-i18n-attr="alt:gallery.alt2" loading="lazy" width="1920" height="1080">
-          </button>
-          <button class="gallery-item lightbox-item reveal" type="button" data-caption-key="gallery.alt3">
+          </a>
+          <a class="gallery-item lightbox-item reveal" href="assets/img/screenshots/03.jpg">
             <img src="assets/img/screenshots/03.jpg" alt="Red-lit corridor aboard a C.O.R.E. base" data-i18n-attr="alt:gallery.alt3" loading="lazy" width="1920" height="1080">
-          </button>
-          <button class="gallery-item lightbox-item reveal" type="button" data-caption-key="gallery.alt4">
+          </a>
+          <a class="gallery-item lightbox-item reveal" href="assets/img/screenshots/04.jpg">
             <img src="assets/img/screenshots/04.jpg" alt="The crew in a lounge with a live performance" data-i18n-attr="alt:gallery.alt4" loading="lazy" width="1920" height="1080">
-          </button>
-          <button class="gallery-item lightbox-item reveal wide" type="button" data-caption-key="gallery.alt5">
+          </a>
+          <a class="gallery-item lightbox-item reveal wide" href="assets/img/screenshots/05.jpg">
             <img src="assets/img/screenshots/05.jpg" alt="Night-vision combat during a space mission" data-i18n-attr="alt:gallery.alt5" loading="lazy" width="1920" height="1080">
-          </button>
-          <button class="gallery-item lightbox-item reveal" type="button" data-caption-key="gallery.alt6">
+          </a>
+          <a class="gallery-item lightbox-item reveal" href="assets/img/screenshots/06.jpg">
             <img src="assets/img/screenshots/06.jpg" alt="Aircraft flight over a neon mega-city at night" data-i18n-attr="alt:gallery.alt6" loading="lazy" width="1920" height="1080">
-          </button>
-          <button class="gallery-item lightbox-item reveal" type="button" data-caption-key="gallery.alt7">
+          </a>
+          <a class="gallery-item lightbox-item reveal" href="assets/img/screenshots/07.jpg">
             <img src="assets/img/screenshots/07.jpg" alt="Flight over snowy mountains with the HUD active" data-i18n-attr="alt:gallery.alt7" loading="lazy" width="1920" height="1080">
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -289,7 +304,7 @@
         <header class="section-head reveal">
           <p class="kicker" data-i18n="get.kicker">Available now</p>
           <h2 data-i18n="get.title">Get the game</h2>
-          <p class="lead" data-i18n="get.lead">Project CORE is available for Windows PC — or try the free demo right in your browser.</p>
+          <p class="lead" data-i18n="get.lead">Project CORE was released for Windows PC on March 10, 2023. Try the free demo right in your browser.</p>
         </header>
 
         <div class="edition-grid">
@@ -330,28 +345,28 @@
         <header class="section-head reveal">
           <p class="kicker" data-i18n="posters.kicker">Artwork</p>
           <h2 data-i18n="posters.title">Promotional posters</h2>
-          <p class="lead" data-i18n="posters.lead">Official key visuals from the Microsoft Store and the game's releases. Click to enlarge.</p>
+          <p class="lead" data-i18n="posters.lead">Official key visuals from the Microsoft Store and the game’s releases. Click to enlarge.</p>
         </header>
 
         <div class="poster-grid">
-          <button class="poster-item lightbox-item reveal" type="button" data-caption-key="posters.alt1">
+          <a class="poster-item lightbox-item reveal" href="assets/img/posters/01.jpg">
             <img src="assets/img/posters/01.jpg" alt="Project CORE key visual with the Microsoft Store release date" data-i18n-attr="alt:posters.alt1" loading="lazy" width="1280" height="1922">
-          </button>
-          <button class="poster-item lightbox-item reveal" type="button" data-caption-key="posters.alt2">
+          </a>
+          <a class="poster-item lightbox-item reveal" href="assets/img/posters/02.jpg">
             <img src="assets/img/posters/02.jpg" alt="The crew standing together in a red-lit hall" data-i18n-attr="alt:posters.alt2" loading="lazy" width="1400" height="1975">
-          </button>
-          <button class="poster-item lightbox-item reveal" type="button" data-caption-key="posters.alt3">
+          </a>
+          <a class="poster-item lightbox-item reveal" href="assets/img/posters/03.jpg">
             <img src="assets/img/posters/03.jpg" alt="Promotional poster with the C.O.R.E. crew at a lounge" data-i18n-attr="alt:posters.alt3" loading="lazy" width="1280" height="1922">
-          </button>
-          <button class="poster-item lightbox-item reveal" type="button" data-caption-key="posters.alt4">
+          </a>
+          <a class="poster-item lightbox-item reveal" href="assets/img/posters/04.jpg">
             <img src="assets/img/posters/04.jpg" alt="Promotional poster with the crew in a field at night" data-i18n-attr="alt:posters.alt4" loading="lazy" width="1280" height="1920">
-          </button>
-          <button class="poster-item lightbox-item reveal" type="button" data-caption-key="posters.alt5">
+          </a>
+          <a class="poster-item lightbox-item reveal" href="assets/img/posters/05.jpg">
             <img src="assets/img/posters/05.jpg" alt="Promotional poster with the crew on a hill under the stars" data-i18n-attr="alt:posters.alt5" loading="lazy" width="1333" height="2000">
-          </button>
-          <button class="poster-item lightbox-item reveal" type="button" data-caption-key="posters.alt6">
+          </a>
+          <a class="poster-item lightbox-item reveal" href="assets/img/posters/06.jpg">
             <img src="assets/img/posters/06.jpg" alt="Microsoft Store poster with QR code and age rating" data-i18n-attr="alt:posters.alt6" loading="lazy" width="720" height="1080">
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -368,8 +383,8 @@
             <p class="kicker" data-i18n="about.kicker">The developer</p>
             <h2 data-i18n="about.title">About Gernot Lepschy</h2>
           </header>
-          <p data-i18n="about.p1">Project CORE is an independently developed passion project by Gernot Lepschy — programmer, level designer and writer. Built with Unity and Blender, it aims to bring a unique and fresh experience to both experienced gamers and newcomers.</p>
-          <p data-i18n="about.p2">From level design and programming to story and visuals, Project CORE is crafted by one developer — supported by the G.L. Studios name.</p>
+          <p data-i18n="about.p1">Project CORE is an independently developed passion project by Gernot Lepschy, a programmer, level designer and writer. Built with Unity and Blender, it aims to bring a unique and fresh experience to both experienced gamers and newcomers.</p>
+          <p data-i18n="about.p2">From level design and programming to story and visuals, Project CORE is crafted by one developer under the G.L. Studios name.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://gl2006.github.io/gernot_lepschy_portfolio/" target="_blank" rel="noopener">
               <span data-i18n="about.portfolioBtn">Visit my portfolio</span>
@@ -445,17 +460,17 @@
     </div>
   </footer>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" data-i18n-attr="aria-label:a11y.backToTop">↑</button>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
-    <button class="lightbox-close" type="button" aria-label="Close">×</button>
-    <button class="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-attr="aria-label:lightbox.label" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close" data-i18n-attr="aria-label:lightbox.close">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous image" data-i18n-attr="aria-label:lightbox.prev">‹</button>
     <figure>
-      <img src="" alt="">
+      <img alt="">
       <figcaption></figcaption>
     </figure>
-    <button class="lightbox-next" type="button" aria-label="Next image">›</button>
+    <button class="lightbox-next" type="button" aria-label="Next image" data-i18n-attr="aria-label:lightbox.next">›</button>
   </div>
 
   <script src="script.js"></script>
